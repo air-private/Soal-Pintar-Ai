@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Soal Pintar AI"
+version = "1.0.0"
+id = "artifacts/soal-pintar-ai"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23822
+
+[services.development]
+run = "pnpm --filter @workspace/soal-pintar-ai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/soal-pintar-ai", "run", "build" ]
+publicDir = "artifacts/soal-pintar-ai/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23822"
+BASE_PATH = "/"
