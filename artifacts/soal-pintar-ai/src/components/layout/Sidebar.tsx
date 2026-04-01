@@ -49,7 +49,8 @@ const menuGroups = [
   {
     label: "PENGATURAN",
     items: [
-      { label: "Format Dokumen", icon: Sliders, href: "/dashboard" },
+      { label: "Pengaturan AI", icon: Sliders, href: "/pengaturan" },
+      { label: "Format Dokumen", icon: Settings2, href: "/dashboard" },
       { label: "Tutorial", icon: HelpCircle, href: "/dashboard" },
     ]
   }

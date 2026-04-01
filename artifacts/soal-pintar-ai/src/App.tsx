@@ -11,6 +11,7 @@ import BankSoalPage from "@/pages/bank-soal";
 import UjianOnlinePage from "@/pages/ujian-online";
 import AnalisisPage from "@/pages/analisis";
 import HasilSoalPage from "@/pages/hasil-soal";
+import PengaturanPage from "@/pages/pengaturan";
 import { useState } from "react";
 
 const queryClient = new QueryClient();
@@ -43,6 +44,7 @@ function AppRoutes() {
       <Route path="/ujian-online" component={() => <UjianOnlinePage onLogout={handleLogout} />} />
       <Route path="/analisis" component={() => <AnalisisPage onLogout={handleLogout} />} />
       <Route path="/hasil-soal" component={() => <HasilSoalPage onLogout={handleLogout} />} />
+      <Route path="/pengaturan" component={() => <PengaturanPage onLogout={handleLogout} />} />
       <Route component={NotFound} />
     </Switch>
   );

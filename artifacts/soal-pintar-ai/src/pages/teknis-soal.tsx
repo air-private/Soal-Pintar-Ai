@@ -195,11 +195,20 @@ export default function TeknisSoalPage({ onLogout }: TeknisSoalProps) {
   const totalSoal = bagianList.reduce((acc, b) => acc + b.mudah + b.sedang + b.sulit, 0);
 
   const handleGenerate = () => {
-    setIsGenerating(true);
-    setTimeout(() => {
-      setIsGenerating(false);
+    import("../lib/settings-store").then(({ saveSoalPaket, getSettings }) => {
+      const settings = getSettings();
+      if (!settings.apiKey) {
+        alert("API Key belum dikonfigurasi. Silakan masuk ke Pengaturan terlebih dahulu.");
+        navigate("/pengaturan");
+        return;
+      }
+      const bagianForStore = bagianList.map(b => ({
+        ...b,
+        dimensi: b.dimensi.map(d => d.toUpperCase().replace("c", "C")),
+      }));
+      saveSoalPaket({ bagianList: bagianForStore, soalGenerated: [] });
       navigate("/hasil-soal");
-    }, 3000);
+    });
   };
 
   const kategoris = Array.from(new Set(jenisSoalList.map(j => j.kategori)));

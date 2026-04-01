@@ -1,3 +1,37 @@
+# Soal Pintar AI — Workspace
+
+## Soal Pintar AI App
+
+Premium AI-powered educational web app for Indonesian teachers to create exam questions.
+
+**Stack**: React + Vite SPA, dark theme, frontend-only (no backend required)
+**Location**: `artifacts/soal-pintar-ai/`
+**Route**: `/`
+
+### Key Pages
+- `/dashboard` — stats, quick actions, recent activity
+- `/identitas-soal` — multi-step form: jenjang/fase/kelas/mapel (saves to localStorage)
+- `/teknis-soal` — question type, difficulty, cognitive dimensions (saves to localStorage)
+- `/hasil-soal` — **AI generation** with OpenRouter streaming, per-question regeneration with notes, image generation support
+- `/pengaturan` — AI settings: OpenRouter API key, text model selection, image model selection
+- `/bank-soal` — question bank search/filter
+- `/ujian-online` — CBT test mode with timer
+- `/analisis` — performance analytics charts
+
+### AI Integration (OpenRouter)
+- Direct frontend API calls to `https://openrouter.ai/api/v1/chat/completions`
+- Streaming text generation for soal creation
+- Image generation via OpenRouter image models (optional, toggled in settings)
+- Settings & API key stored in `localStorage` (never sent to our servers)
+- Per-question regeneration with "catatan perubahan" (change notes)
+- Structured JSON prompt for consistent soal format
+
+### State Persistence (localStorage)
+- `soal_pintar_settings` — API key, text model, image model, temperature
+- `soal_pintar_paket` — identitas soal + bagian teknis + generated soal
+
+---
+
 # Workspace
 
 ## Overview

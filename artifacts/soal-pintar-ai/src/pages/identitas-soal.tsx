@@ -182,7 +182,12 @@ export default function IdentitasSoalPage({ onLogout }: IdentitasSoalProps) {
     return mapelByJenjang[form.jenjang] || [];
   };
 
-  const handleNext = () => navigate("/teknis-soal");
+  const handleNext = () => {
+    import("../lib/settings-store").then(({ saveSoalPaket }) => {
+      saveSoalPaket({ identitas: form as any });
+    });
+    navigate("/teknis-soal");
+  };
 
   const completionPct = Math.round(
     (Object.values(form).filter(v => v.trim().length > 0).length / Object.keys(form).length) * 100
